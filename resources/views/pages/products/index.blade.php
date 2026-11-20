@@ -49,23 +49,25 @@
                             <td>Rp {{ number_format($product->price_product, 0, ',', '.') }}</td>
                             <td>{{ $product->desc_product }}</td>
                             <td>
-                                <a href="#" class="btn btn-warning btn-sm">
+                                <button
+                                    type="button"
+                                    class="btn btn-danger btn-sm"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#hapus{{ $product->id_product }}"
+                                >
+                                    Hapus
+                                </button>
+                                <a href="{{ route('product.edit', $product->id_product) }}" class="btn btn-warning btn-sm">
                                     Edit
                                 </a>
-
-                                <form action="#" method="POST" style="display:inline;">
-                                    @csrf
-                                    @method('DELETE')
-
-                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Yakin ingin menghapus product ini?')">
-                                        Hapus
-                                    </button>
-                                </form>
+                                <a href="{{ route('product.show', $product->id_product) }}" class="btn btn-info btn-sm">
+                                    Detail
+                                </a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" style="text-align:center;">
+                            <td colspan="7" class="text-center">
                                 Belum ada data product.
                             </td>
                         </tr>
@@ -75,15 +77,38 @@
 
             <div class="mt-3">
                 {{ $products->links('pagination::bootstrap-5') }}
-            </div>
 
-            @if ($products instanceof \Illuminate\Pagination\LengthAwarePaginator)
-                <div class="mt-2">
-                    <div>Halaman : {{ $products->currentPage() }}</div>
-                    <div>Jumlah Data : {{ $products->total() }}</div>
-                    <div>Data Per Halaman : {{ $products->perPage() }}</div>
-                </div>
-            @endif
+                @if ($products instanceof \Illuminate\Pagination\LengthAwarePaginator)
+                    <div class="mt-2">
+                        <div>Halaman : {{ $products->currentPage() }}</div>
+                        <div>Jumlah Data : {{ $products->total() }}</div>
+                        <div>Data Per Halaman : {{ $products->perPage() }}</div>
+                    </div>
+                @endif
+            </div>
         </div>
     </div>
+
+    @foreach($products as $product)
+        <div class="modal fade" id="hapus{{ $product->id_product }}" tabindex="-1"
+            aria-labelledby="hapusLabel{{ $product->id_product }}" aria-hidden="true">
+            <div class="modal-dialog">
+                <form action="{{ route('product.destroy', $product->id_product) }}" method="POST" class="modal-content">
+                    @csrf
+                    @method('DELETE')
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="hapusLabel{{ $product->id_product }}">KONFIRMASI ULANG !!!</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        Apakah anda yakin akan menghapus data {{ $product->name_product }} ini?
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-danger">Hapus Data</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    @endforeach
 @endsection
