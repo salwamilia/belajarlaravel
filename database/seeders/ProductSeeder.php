@@ -19,7 +19,7 @@ class ProductSeeder extends Seeder
         $faker->addProvider(new \FakerRestaurant\Provider\en_US\Restaurant($faker));
 
 
-        for ($i = 1; $i <= 10; $i++) {
+        for ($i = 1; $i <= 30; $i++) {
             DB::table('products')->insert([
                 'name_product' => $faker->foodName(),
                 'stock_product' => $faker->numberBetween(1, 50),

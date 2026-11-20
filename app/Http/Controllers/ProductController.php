@@ -8,12 +8,19 @@ use App\Models\CategoryProduct;
 
 class ProductController extends Controller
 {
-    // Menampilkan seluruh data product
     public function index()
     {
-        $products = Product::with('category')->get();
+        $data_toko = [
+            'nama_toko' => 'Mimi Store',
+            'alamat_toko' => 'Sukapura, depan pipin donat',
+            'status_toko' => 'Aktif',
+        ];
 
-        return view('products.index', compact('products'));
+        $products = Product::with('category')
+            ->orderBy('id_product', 'desc')
+            ->paginate(10);
+
+        return view('pages.products.index', compact('products', 'data_toko'));
     }
 
     // Menampilkan form untuk menambahkan product baru
@@ -21,23 +28,37 @@ class ProductController extends Controller
     {
         $categories = CategoryProduct::orderBy('category_name')->get();
 
-        return view('products.add', compact('categories'));
+        return view('pages.products.add', compact('categories'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name_product' => ['required', 'string', 'max:150'],
+            'name_product' => ['required', 'min:4', 'max:20'],
             'stock_product' => ['required', 'integer', 'min:0'],
             'price_product' => ['required', 'integer', 'min:0'],
             'desc_product' => ['required', 'string'],
             'id_category' => ['required', 'integer', 'exists:category_products,id'],
+        ], [
+            'name_product.required' => 'Nama produk wajib diisi.',
+            'name_product.min' => 'Nama produk minimal 4 karakter.',
+            'name_product.max' => 'Nama produk maksimal 20 karakter.',
+            'stock_product.required' => 'Stok produk wajib diisi.',
+            'stock_product.integer' => 'Stok produk harus berupa angka bulat.',
+            'stock_product.min' => 'Stok produk tidak boleh kurang dari 0.',
+            'price_product.required' => 'Harga produk wajib diisi.',
+            'price_product.integer' => 'Harga produk harus berupa angka bulat.',
+            'price_product.min' => 'Harga produk tidak boleh kurang dari 0.',
+            'desc_product.required' => 'Deskripsi produk wajib diisi.',
+            'id_category.required' => 'Kategori produk wajib dipilih.',
+            'id_category.integer' => 'Kategori produk tidak valid.',
+            'id_category.exists' => 'Kategori produk tidak ditemukan.',
         ]);
 
         Product::create($validated);
 
         return redirect()
             ->route('product.index')
-            ->with('success', 'Produk berhasil ditambahkan.');
+            ->with('message', 'Data Berhasil Ditambahkan');
     }
 }

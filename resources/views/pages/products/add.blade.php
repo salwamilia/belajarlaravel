@@ -24,10 +24,8 @@
                             id="name_product"
                             name="name_product"
                             value="{{ old('name_product') }}"
-                            maxlength="150"
                             class="form-control @error('name_product') is-invalid @enderror"
                             placeholder="Contoh: Keripik singkong"
-                            required
                         >
                         @error('name_product')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -40,7 +38,6 @@
                             id="id_category"
                             name="id_category"
                             class="form-select @error('id_category') is-invalid @enderror"
-                            required
                         >
                             <option value="">Pilih kategori</option>
                             @foreach ($categories as $category)
@@ -62,10 +59,8 @@
                                 id="stock_product"
                                 name="stock_product"
                                 value="{{ old('stock_product') }}"
-                                min="0"
                                 class="form-control @error('stock_product') is-invalid @enderror"
                                 placeholder="0"
-                                required
                             >
                             @error('stock_product')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -79,11 +74,9 @@
                                 id="price_product"
                                 name="price_product"
                                 value="{{ old('price_product') }}"
-                                min="0"
                                 step="1"
                                 class="form-control @error('price_product') is-invalid @enderror"
                                 placeholder="0"
-                                required
                             >
                             @error('price_product')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -99,7 +92,6 @@
                             rows="4"
                             class="form-control @error('desc_product') is-invalid @enderror"
                             placeholder="Jelaskan produk secara singkat"
-                            required
                         >{{ old('desc_product') }}</textarea>
                         @error('desc_product')
                             <div class="invalid-feedback">{{ $message }}</div>
