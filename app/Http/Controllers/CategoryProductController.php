@@ -11,7 +11,7 @@ class CategoryProductController extends Controller
     {
         $categories = CategoryProduct::withCount('products')
             ->orderBy('category_name')
-            ->paginate(10);
+            ->paginate(5);
 
         return view('pages.categories.index', compact('categories'));
     }

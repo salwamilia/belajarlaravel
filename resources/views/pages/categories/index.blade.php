@@ -49,7 +49,12 @@
                 </tbody>
             </table>
 
-            {{ $categories->links('pagination::bootstrap-5') }}
+            <div>
+                {{ $category->links('pagination::bootstrap-5') }}
+                Halaman : {{ $category->currentPage() }} <br />
+                Jumlah Data : {{ $category->total() }} <br />
+                Data Per Halaman : {{ $category->perPage() }} <br />
+            </div>
         </div>
     </div>
 @endsection
