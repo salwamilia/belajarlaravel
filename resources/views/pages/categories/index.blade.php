@@ -50,10 +50,10 @@
             </table>
 
             <div>
-                {{ $category->links('pagination::bootstrap-5') }}
-                Halaman : {{ $category->currentPage() }} <br />
-                Jumlah Data : {{ $category->total() }} <br />
-                Data Per Halaman : {{ $category->perPage() }} <br />
+                {{ $categories->links('pagination::bootstrap-5') }}
+                Halaman : {{ $categories->currentPage() }} <br />
+                Jumlah Data : {{ $categories->total() }} <br />
+                Data Per Halaman : {{ $categories->perPage() }} <br />
             </div>
         </div>
     </div>
