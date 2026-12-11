@@ -3,13 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\CategoryProduct;
+use App\Models\Category;
 
-class CategoryProductController extends Controller
+class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = CategoryProduct::withCount('products')
+        $categories = Category::withCount('products')
             ->orderBy('category_name')
             ->paginate(5);
 
@@ -31,26 +31,26 @@ class CategoryProductController extends Controller
             'description.required' => 'Deskripsi kategori wajib diisi.',
         ]);
 
-        CategoryProduct::create($validated);
+        Category::create($validated);
 
         return redirect()
             ->route('category.index')
             ->with('message', 'Kategori berhasil ditambahkan.');
     }
 
-    public function show(CategoryProduct $category)
+    public function show(Category $category)
     {
         $category->load('products');
 
         return view('pages.categories.show', compact('category'));
     }
 
-    public function edit(CategoryProduct $category)
+    public function edit(Category $category)
     {
         return view('pages.categories.edit', compact('category'));
     }
 
-    public function update(Request $request, CategoryProduct $category)
+    public function update(Request $request, Category $category)
     {
         $validated = $request->validate([
             'category_name' => ['required', 'string'],
@@ -67,7 +67,7 @@ class CategoryProductController extends Controller
             ->with('message', 'Kategori berhasil diperbarui.');
     }
 
-    public function destroy(CategoryProduct $category)
+    public function destroy(Category $category)
     {
         if ($category->products()->exists()) {
             return redirect()

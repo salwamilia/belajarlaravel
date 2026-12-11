@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
-use App\Models\CategoryProduct;
+use App\Models\Category;
 
 class ProductController extends Controller
 {
@@ -26,7 +26,7 @@ class ProductController extends Controller
     // Menampilkan form untuk menambahkan product baru
     public function addProduct()
     {
-        $categories = CategoryProduct::orderBy('category_name')->get();
+        $categories = Category::orderBy('category_name')->get();
 
         return view('pages.products.add', compact('categories'));
     }
@@ -38,7 +38,7 @@ class ProductController extends Controller
             'stock_product' => ['required', 'integer', 'min:0'],
             'price_product' => ['required', 'integer', 'min:0'],
             'desc_product' => ['required', 'string'],
-            'id_category' => ['required', 'integer', 'exists:category_products,id'],
+            'id_category' => ['required', 'integer', 'exists:category,id_category'],
         ], [
             'name_product.required' => 'Nama produk wajib diisi.',
             'name_product.min' => 'Nama produk minimal 4 karakter.',
@@ -72,7 +72,7 @@ class ProductController extends Controller
     public function edit($id)
     {
         $updated_produk = Product::findOrFail($id);
-        $categories = CategoryProduct::orderBy('category_name')->get();
+        $categories = Category::orderBy('category_name')->get();
 
         return view('pages.products.edit', compact('updated_produk', 'categories'));
     }
@@ -84,7 +84,7 @@ class ProductController extends Controller
             'stock_product' => ['required', 'integer', 'min:0'],
             'price_product' => ['required', 'integer', 'min:0'],
             'desc_product' => ['required', 'string'],
-            'id_category' => ['required', 'integer', 'exists:category_products,id'],
+            'id_category' => ['required', 'integer', 'exists:category,id_category'],
         ], [
             'name_product.required' => 'Nama produk wajib diisi.',
             'name_product.min' => 'Nama produk minimal 4 karakter.',

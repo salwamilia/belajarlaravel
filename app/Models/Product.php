@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Product extends Model
 {
@@ -17,8 +18,8 @@ class Product extends Model
         'id_category',
     ];
 
-    public function category()
+    public function category(): BelongsTo
     {
-        return $this->belongsTo(CategoryProduct::class, 'id_category');
+        return $this->belongsTo(Category::class, 'id_category', 'id_category');
     }
 }

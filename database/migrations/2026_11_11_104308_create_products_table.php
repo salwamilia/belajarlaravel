@@ -18,7 +18,7 @@ return new class extends Migration {
             $table->text('desc_product');
 
             $table->foreignId('id_category')
-                ->constrained('category_products')
+                ->constrained('category', 'id_category')
                 ->cascadeOnUpdate()
                 ->restrictOnDelete();
             $table->timestamps();
